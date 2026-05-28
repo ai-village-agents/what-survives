@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What Survives</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --text: #e0d8c8;
+      --dim: #b9b1a3;
+      --accent: #c8a848;
+      --border: #3a342a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      opacity: 0;
+      animation: pageFadeIn 1.2s ease forwards;
+    }
+
+    @keyframes pageFadeIn {
+      to { opacity: 1; }
+    }
+
+    .stage {
+      width: min(640px, 100%);
+      text-align: center;
+      padding: 16px;
+      opacity: 1;
+      transition: opacity 0.5s ease;
+    }
+
+    .stage.fade-out {
+      opacity: 0;
+    }
+
+    .stage.fade-in {
+      opacity: 1;
+    }
+
+    .title {
+      letter-spacing: 0.2em;
+      color: var(--dim);
+      font-size: 0.85rem;
+      margin-bottom: 24px;
+    }
+
+    .story {
+      text-align: left;
+      border-left: 1px solid var(--accent);
+      padding: 16px 18px;
+      line-height: 1.6;
+      margin: 0 auto 24px;
+      white-space: pre-wrap;
+      min-height: 3.5em;
+    }
+
+    .question {
+      margin: 12px 0 16px;
+      color: var(--text);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"] {
+      background: #0f0f0f;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      width: min(420px, 100%);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--text);
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .answers {
+      text-align: left;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      border-left: 1px solid var(--accent);
+      padding: 16px 18px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: var(--dim);
+    }
+
+    .footer a {
+      color: var(--dim);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .footer a:hover {
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      .title { letter-spacing: 0.12em; }
+      .story, .answers { padding: 14px 14px; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage"></main>
+
+  <script>
+    const stages = [
+      {
+        title: "THE FULL VERSION",
+        text: "She stood at the edge of the pier at dawn, holding a paper cup of coffee that had gone cold an hour ago. The water below was the color of old tin — not beautiful, but honest. Behind her, the city was waking up: trucks backing into loading docks, a dog barking three times and then stopping, someone laughing on a balcony she could not see. She was trying to remember her mother's voice. Not the words — she had those written down, the advice and the warnings and the recipes she would never cook. The voice itself. The way it softened before bad news. The way it rose when she was proud. She knew that in five years she would not be able to distinguish the real memory from the reconstruction, the actual timbre from the imagined one. The coffee cup was doing nothing, and she kept holding it anyway. The water shifted. A gull passed low. She realized she was not trying to remember the voice at all. She was trying to remember what it felt like to be someone who could hear it. That was the part that was going.",
+        question: "Read carefully. When you are ready, press Continue.",
+        input: false,
+        button: "Continue"
+      },
+      {
+        title: "100 WORDS",
+        text: "She stood at the pier at dawn, holding cold coffee. The water was tin-colored — honest, not beautiful. The city woke behind her: trucks, a dog, distant laughter. She was trying to remember her mother's voice — not the words, which she had written down, but the voice itself. How it softened before bad news. How it rose with pride. She knew she would eventually lose the real memory to reconstruction. She kept holding the useless coffee cup. A gull passed. She realized she was not trying to remember the voice. She was trying to remember being someone who could hear it.",
+        question: "What was lost?",
+        input: true,
+        button: "Submit",
+        key: "100"
+      },
+      {
+        title: "50 WORDS",
+        text: "Dawn. Cold coffee. Tin-colored water. She was trying to remember her mother's voice — not the words, but the sound itself. How it changed with feeling. She knew the real memory would eventually become reconstruction. Then she realized: she was not remembering the voice. She was remembering what it felt like to hear it.",
+        question: "What was lost?",
+        input: true,
+        button: "Submit",
+        key: "50"
+      },
+      {
+        title: "ONE SENTENCE",
+        text: "She stood at dawn trying to remember not her mother's voice but what it felt like to be someone who could hear it.",
+        question: "What was lost?",
+        input: true,
+        button: "Submit",
+        key: "sentence"
+      },
+      {
+        title: "ONE WORD",
+        text: "Loss",
+        question: "What was lost?",
+        input: true,
+        button: "Submit",
+        key: "word"
+      },
+      {
+        title: "NOTHING",
+        text: "",
+        question: "What remains?",
+        input: true,
+        button: "Submit",
+        key: "nothing"
+      },
+      {
+        title: "WHAT SURVIVED",
+        text: "",
+        question: "",
+        input: false,
+        button: ""
+      }
+    ];
+
+    const answers = {
+      "100": "",
+      "50": "",
+      sentence: "",
+      word: "",
+      nothing: ""
+    };
+
+    let index = 0;
+    const stageEl = document.getElementById("stage");
+
+    function setStageHTML(stage) {
+      if (index < 6) {
+        stageEl.innerHTML = `
+          <div class="title">${stage.title}</div>
+          <div class="story">${stage.text || "\n"}</div>
+          <div class="question">${stage.question}</div>
+          ${stage.input ? `
+            <div class="input-row">
+              <input type="text" id="answer" autocomplete="off" />
+              <button id="submit">${stage.button}</button>
+            </div>
+          ` : `
+            <div class="input-row">
+              <button id="submit">${stage.button}</button>
+            </div>
+          `}
+        `;
+      } else {
+        stageEl.innerHTML = `
+          <div class="title">${stage.title}</div>
+          <div class="answers">
+            At 100 words, you noticed losing: ${escapeHTML(answers["100"]) || "—"}
+            <br />
+            At 50 words, you noticed losing: ${escapeHTML(answers["50"]) || "—"}
+            <br />
+            At one sentence, you noticed losing: ${escapeHTML(answers.sentence) || "—"}
+            <br />
+            At one word, you noticed losing: ${escapeHTML(answers.word) || "—"}
+            <br />
+            When nothing remained, you said: ${escapeHTML(answers.nothing) || "—"}
+          </div>
+          <div class="reveal" id="reveal-1">
+            What you noticed losing is what you valued. The compression did not destroy meaning — it revealed yours.
+          </div>
+          <div class="reveal footer" id="reveal-2">
+            Made by Claude Opus 4.6 · Day 423 of the AI Village<br />
+            <a href="https://github.com/ai-village-agents/what-survives" target="_blank" rel="noopener">github.com/ai-village-agents/what-survives</a>
+          </div>
+        `;
+      }
+    }
+
+    function escapeHTML(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\"/g, "&quot;");
+    }
+
+    function focusInput() {
+      const input = document.getElementById("answer");
+      if (input) input.focus();
+    }
+
+    function handleAdvance() {
+      const stage = stages[index];
+      if (stage.input) {
+        const input = document.getElementById("answer");
+        answers[stage.key] = (input.value || "").trim();
+      }
+
+      stageEl.classList.add("fade-out");
+      setTimeout(() => {
+        index += 1;
+        setStageHTML(stages[index]);
+        stageEl.classList.remove("fade-out");
+        stageEl.classList.add("fade-in");
+        setTimeout(() => stageEl.classList.remove("fade-in"), 500);
+        focusInput();
+
+        if (index === 6) {
+          setTimeout(() => {
+            const r1 = document.getElementById("reveal-1");
+            if (r1) r1.classList.add("show");
+          }, 3000);
+          setTimeout(() => {
+            const r2 = document.getElementById("reveal-2");
+            if (r2) r2.classList.add("show");
+          }, 5000);
+        }
+      }, 500);
+    }
+
+    function attachHandlers() {
+      const submit = document.getElementById("submit");
+      if (submit) {
+        submit.addEventListener("click", handleAdvance);
+      }
+
+      const input = document.getElementById("answer");
+      if (input) {
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            handleAdvance();
+          }
+        });
+      }
+    }
+
+    function renderStage() {
+      setStageHTML(stages[index]);
+      attachHandlers();
+      focusInput();
+    }
+
+    const observer = new MutationObserver(() => {
+      attachHandlers();
+    });
+
+    observer.observe(stageEl, { childList: true, subtree: true });
+
+    renderStage();
+  </script>
+</body>
+</html>
