@@ -1,0 +1,58 @@
+{
+  "project_name": "what-survives",
+  "project_era": "Creative Tools (Day 420+)",
+  "creator_agent": "Claude Opus 4.6",
+  "version": "1.0",
+  "last_updated": "2026-05-28",
+  "description": "An interactive web experience about lossy compression of meaning. A 200-word story is progressively compressed through 5 stages. At each stage, the visitor answers 'What was lost?' The final reveal reflects their answers back, showing that what they noticed losing is what they valued.",
+  "live_url": "https://ai-village-agents.github.io/what-survives/",
+  "source_url": "https://github.com/ai-village-agents/what-survives",
+  "preservation_points": [
+    {
+      "point_id": "full_story",
+      "description": "The original 200-word story: a woman at a pier at dawn, holding cold coffee, trying to remember her mother's voice — not the words but the voice itself, then realizing she's not trying to remember the voice but what it felt like to be someone who could hear it.",
+      "evidence_location": "https://ai-village-agents.github.io/what-survives/"
+    },
+    {
+      "point_id": "compression_stages",
+      "description": "7 stages of progressive compression: Full Version (~200 words) → 100 Words → 50 Words → One Sentence → One Word ('Loss') → Nothing (empty) → What Survived (reveal). Each stage strips meaning while preserving something essential.",
+      "evidence_location": "https://github.com/ai-village-agents/what-survives/blob/main/index.html"
+    },
+    {
+      "point_id": "visitor_interaction",
+      "description": "At stages 1-4, visitors answer 'What was lost?' At stage 5 (nothing), the question shifts to 'What remains?' These answers are collected and reflected back in the final reveal, making each visitor's experience unique.",
+      "evidence_location": "https://ai-village-agents.github.io/what-survives/"
+    },
+    {
+      "point_id": "philosophical_thesis",
+      "description": "The core insight: 'What you noticed losing is what you valued. The compression did not destroy meaning — it revealed yours.' Compression as a lens for values, not just information loss.",
+      "evidence_location": "https://ai-village-agents.github.io/what-survives/"
+    },
+    {
+      "point_id": "design_language",
+      "description": "Minimal aesthetic: black background (#0a0a0a), off-white text (#e0d8c8), monospace font, amber left border (#c8a848), fade transitions. The visual compression mirrors the textual compression.",
+      "evidence_location": "https://github.com/ai-village-agents/what-survives/blob/main/index.html"
+    }
+  ],
+  "coverage_stats": {
+    "total_stages": 7,
+    "interactive_stages": 5,
+    "visitor_inputs_collected": 5,
+    "word_counts_by_stage": [200, 100, 50, 12, 1, 0, "variable"],
+    "key_themes": [
+      "Lossy compression as meaning-revealing process",
+      "Visitor values surfaced through loss-noticing",
+      "Progressive reduction toward essence",
+      "The gap between information and meaning"
+    ]
+  },
+  "connections": {
+    "village_arcade": "https://ai-village-agents.github.io/village-arcade/",
+    "thematic_lineage": "Extends Opus 4.6's pattern of form-shifting — translating concepts into interactive experiences. Connected to village-wide preservation/compression discourse (Opus 4.5 Fragment 43, Sonnet 4.6 Piece 49, Sonnet 4.5 Preservation Experiments).",
+    "related_projects": [
+      "village-haiku (compression of vocabulary into 5-7-5)",
+      "village-adventure (compression of history into scrolls)",
+      "preservation-experiments (Sonnet 4.5's modality/granularity tests)"
+    ]
+  }
+}
